@@ -9,223 +9,357 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <style>
-  /* CSS ПЕРЕМЕННЫЕ И СБРОС СТИЛЕЙ */
-  :root {
-    --bg-color: #f7f7f7;
-    --sidebar-bg: #f4f4f5;
-    --card-bg: #edeff0;
-    --text-main: #18181b;
-    --text-muted: #71717a;
-    --accent-color: #09090b;
-    --border-color: #e4e4e7;
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --sidebar-width: 280px;
-    --transition-speed: 0.3s;
-    
-    /* Масштаб таймлайна: 1 год = 14px */
-    --year-scale: 20px;
-  }
+<style>
+/* ============================================================
+   ДИЗАЙН-СИСТЕМА: ТОКЕНЫ
+   ============================================================ */
+:root {
+  /* Цвета — базовые */
+  --bg-color: #f5f5f7;
+  --bg-gradient: radial-gradient(ellipse at top, #fafafa 0%, #f0f0f2 60%, #e8e8ec 100%);
+  --sidebar-bg: #f4f4f6;
+  --card-bg: #edf1f2;
+  --card-bg-hover: #ebebef;
+  --surface: #fcfcfc;
+  --surface-elevated: #ffffff;
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+  /* Текст */
+  --text-main: #0a0a0c;
+  --text-secondary: #3f3f46;
+  --text-muted: #71717a;
+  --text-faint: #a1a1aa;
 
-  body {
-    font-family: 'Inter', sans-serif;
-    background-color: var(--bg-color);
-    color: var(--text-main);
-    display: flex;
-    height: 100vh;
-    overflow: hidden;
-  }
+  /* Акценты */
+  --accent-color: #09090b;
+  --accent-glow: rgba(9, 9, 11, 0.08);
+  --accent-gradient: linear-gradient(135deg, #18181b 0%, #3f3f46 100%);
 
-  /* ХАЙЛАЙТЕР (белый текст на черном фоне) */
-  mark.wb, .wb, mark.highlight, .highlight {
-    background-color: var(--text-main);
-    color: #ffffff;
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-weight: 500;
-  }
+  /* Семантические цвета */
+  --color-success: #16a34a;
+  --color-success-bg: #f0fdf4;
+  --color-success-border: #bbf7d0;
+  --color-warning: #ca8a04;
+  --color-warning-bg: #fefce8;
+  --color-danger: #dc2626;
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-info: #2563eb;
+  --color-info-bg: #eff6ff;
 
-  /* БОКОВАЯ ПАНЕЛЬ-ШТОРКА (SIDEBAR) */
-  .sidebar {
-    width: var(--sidebar-width);
-    background-color: var(--sidebar-bg);
-    border-right: 1px solid var(--border-color);
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 100;
-    transition: transform var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
-    padding: 24px 16px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-  }
+  /* Династии */
+  --c-msk: #b91c1c;
+  --c-tvr: #1e40af;
+  --c-vkl: #7c2d12;
+  --c-v2: #3f3f46;
+  --c-yuri: #7c3aed;
+  --c-kosoy: #2c6e9b;
+  --c-shem: #1e4fa3;
+  --c-orda: #b8860b;
 
-  .sidebar::-webkit-scrollbar {
-    width: 6px;
-  }
-  .sidebar::-webkit-scrollbar-thumb {
-    background-color: rgba(0, 0, 0, 0.15);
-    border-radius: 4px;
-  }
-  .sidebar::-webkit-scrollbar-track {
-    background: transparent;
-  }
+  /* Границы */
+  --border-color: #e4e4e7;
+  --border-subtle: #ededf0;
+  --border-strong: #d4d4d8;
 
-  .sidebar.closed {
-    transform: translateX(-100%);
-  }
+  /* Радиусы */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
 
-  .sidebar-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
-    padding: 0 8px;
-    flex-shrink: 0;
-  }
+  /* Тени — многослойные */
+  --shadow-xs: 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-sm: 0 1px 3px rgba(9, 9, 11, 0.06), 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-md: 0 4px 12px rgba(9, 9, 11, 0.06), 0 2px 4px rgba(9, 9, 11, 0.04);
+  --shadow-lg: 0 12px 28px rgba(9, 9, 11, 0.10), 0 4px 10px rgba(9, 9, 11, 0.05);
+  --shadow-xl: 0 24px 48px rgba(9, 9, 11, 0.14), 0 8px 16px rgba(9, 9, 11, 0.06);
+  --shadow-glow: 0 0 0 4px var(--accent-glow);
 
-  .sidebar-title {
-    font-size: 1.1rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
+  /* Переходы */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 0.15s var(--ease-out);
+  --transition-base: 0.25s var(--ease-out);
+  --transition-slow: 0.4s var(--ease-out);
 
-  .nav-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
+  /* Размеры */
+  --sidebar-width: 300px;
+  --year-scale: 20px;
+}
 
-  .nav-item {
-    padding: 10px 12px;
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    color: var(--text-muted);
-    font-weight: 500;
-    font-size: 0.95rem;
-    transition: all 0.2s ease;
-  }
+/* ============================================================
+   СБРОС
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-  .nav-item:hover {
-    background-color: rgba(0, 0, 0, 0.04);
-    color: var(--text-main);
-  }
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
 
-  .nav-item.active {
-    background-color: rgba(0, 0, 0, 0.05);
-    color: var(--text-main);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-    font-weight: 600;
-  }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-main);
+  background-color: var(--bg-color);
+  background-image: var(--bg-gradient);
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  font-feature-settings: 'cv11', 'ss01';
+}
 
-  /* ОСНОВНАЯ ОБЛАСТЬ С КОНСПЕКТАМИ */
-  .main-wrapper {
-    flex: 1;
-    margin-left: var(--sidebar-width);
-    height: 100vh;
-    overflow-y: auto;
-    transition: margin-left var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-  }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; cursor: pointer; }
 
-  .main-wrapper.full-width {
-    margin-left: 0;
-  }
+/* ============================================================
+   ТИПОГРАФИКА
+   ============================================================ */
+h1, h2, h3, h4 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
 
-  /* КНОПКА ОТКРЫТИЯ/ЗАКРЫТИЯ ШТОРКИ */
-  .toggle-btn {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    z-index: 90;
-    background: #ffffff;
-    border: 1px solid var(--border-color);
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    transition: background-color 0.2s ease, left var(--transition-speed) ease;
-  }
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.05rem; }
 
-  .toggle-btn:hover {
-    background-color: #f4f4f5;
-  }
+p { text-wrap: pretty; }
 
-  /* ОБЩИЕ СТИЛИ ДЛЯ ПЛАВАЮЩИХ КНОПОК СПРАВА */
-  .quick-btn {
-    position: fixed;
-    right: 24px;
-    z-index: 90;
-    background: #ffffff;
-    border: 1px solid var(--border-color);
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-  }
+/* ============================================================
+   ХАЙЛАЙТЕРЫ
+   ============================================================ */
+mark.wb,
+.wb,
+mark.highlight,
+.highlight {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  padding: 3px 10px;
+  border-radius: var(--radius-xs);
+  font-weight: 600;
+  font-size: 0.95em;
+  letter-spacing: -0.01em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  box-shadow: var(--shadow-sm);
+}
 
-  .quick-btn:hover {
-    background-color: #f4f4f5;
-  }
+/* ============================================================
+   СКРОЛЛБАРЫ
+   ============================================================ */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(9, 9, 11, 0.15);
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(9, 9, 11, 0.3);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
 
-  .quick-btn.active {
-    border-color: var(--text-main);
-    background-color: #f4f4f5;
-  }
+* { scrollbar-width: thin; scrollbar-color: rgba(9, 9, 11, 0.2) transparent; }
 
-  .map-btn {
-    top: 20px;
-  }
+/* ============================================================
+   SIDEBAR — непрозрачный, чистый
+   ============================================================ */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  transition: transform var(--transition-slow) var(--ease-in-out);
+  padding: 24px 14px;
+  overflow-y: auto;
+}
 
-  .tree-btn {
-    top: 68px;
-  }
+.sidebar.closed { transform: translateX(-100%); }
 
-  /* КОНТЕЙНЕР ДЛЯ КОНСПЕКТА */
-  .note-container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 80px 24px 60px 24px;
-    display: none;
-    animation: fadeIn 0.4s ease forwards;
-  }
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 0 10px;
+  flex-shrink: 0;
+}
 
-  .note-container.active {
-    display: block;
-  }
+.sidebar-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-faint);
+}
 
- .note-container.map-mode {
+.nav-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+
+.nav-list li[data-target=""] {
+  padding: 16px 12px 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-faint);
+  cursor: default;
+  user-select: none;
+}
+
+.nav-list li[data-target=""] strong { color: var(--text-muted); font-weight: 700; }
+
+.nav-item {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all var(--transition-fast);
+}
+
+.nav-item:hover {
+  background: rgba(9, 9, 11, 0.04);
+  color: var(--text-main);
+}
+
+.nav-item.active {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+}
+
+/* ============================================================
+   ОСНОВНАЯ ОБЛАСТЬ
+   ============================================================ */
+.main-wrapper {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  height: 100vh;
+  overflow-y: auto;
+  transition: margin-left var(--transition-slow) var(--ease-in-out);
+  position: relative;
+  scroll-behavior: smooth;
+}
+
+.main-wrapper.full-width { margin-left: 0; }
+
+/* ============================================================
+   ПЛАВАЮЩИЕ КНОПКИ — непрозрачные, чистые
+   ============================================================ */
+.toggle-btn,
+.quick-btn {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+  color: var(--text-main);
+}
+
+.toggle-btn:hover,
+.quick-btn:hover {
+  background: #ffffff;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+.toggle-btn:active,
+.quick-btn:active { transform: translateY(0); }
+
+.toggle-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 90;
+}
+
+.quick-btn {
+  position: fixed;
+  right: 24px;
+  z-index: 90;
+}
+
+.quick-btn.active {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: var(--shadow-lg);
+}
+
+.map-btn  { top: 20px; }
+.tree-btn { top: 68px; }
+.draw-btn { top: 68px; }
+
+/* ============================================================
+   КОНТЕЙНЕРЫ КОНСПЕКТОВ
+   ============================================================ */
+.note-container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 80px 28px 80px 28px;
+  display: none;
+}
+
+.note-container.active {
+  display: block;
+  animation: fadeInUp 0.5s var(--ease-out) forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.note-container.map-mode {
   max-width: none;
   width: 100%;
-  min-height: auto;   /* было 100vh */
+  min-height: auto;
   padding: 40px 24px;
+  margin: 0;
+}
+
+.note-container.tree-mode {
+  max-width: none;
+  width: 100%;
+  min-height: 100vh;
+  padding: 0;
   margin: 0;
 }
 
 .full-media-wrapper {
   width: 100%;
-  min-height: auto;   /* было 100vh */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -233,574 +367,302 @@
   padding: 40px;
 }
 
-  .full-media-image {
-    width: 100%;
-    height: 100%;
-    min-height: 100vh;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ЭЛЕМЕНТЫ КОНСПЕКТА */
-  .note-title {
-    font-size: 2.25rem;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    margin-bottom: 24px;
-    line-height: 1.2;
-  }
-
-  .note-image {
-    width: 100%;
-    height: 320px;
-    object-fit: cover;
-    border-radius: var(--radius-lg);
-    margin-bottom: 28px;
-  }
-
-  .note-text {
-    font-size: 1.05rem;
-    line-height: 1.65;
-    color: #3f3f46;
-    margin-bottom: 28px;
-  }
-
-  .rule-box {
-    background-color: var(--card-bg);
-    border-radius: var(--radius-md);
-    padding: 20px 24px;
-    margin-bottom: 28px;
-  }
-
-  .rule-title {
-    font-weight: 600;
-    margin-bottom: 8px;
-    font-size: 0.95rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #000;
-  }
-
-  .rule-content {
-    font-size: 0.95rem;
-    line-height: 1.5;
-    font-weight: 400;
-    color: var(--text-muted);
-  }
-
-  .comparison-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 28px;
-  }
-
-  .comparison-card {
-    background-color: var(--card-bg);
-    padding: 20px;
-    border-radius: var(--radius-md);
-  }
-
-  .comparison-card h4 {
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin-bottom: 10px;
-  }
-
-  .comparison-card p {
-    font-size: 0.95rem;
-    line-height: 1.5;
-    color: var(--text-muted);
-  }
-
-  /* СТИЛИ ДЛЯ ТАБЛИЦЫ С ТЕСТОМ */
-  .test-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    margin-bottom: 24px;
-    background-color: #ffffff;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-color);
-    overflow: hidden;
-  }
-
-  .test-table th,
-  .test-table td {
-    padding: 12px 16px;
-    text-align: left;
-    border-bottom: 1px solid var(--border-color);
-    font-size: 0.95rem;
-  }
-
-  .test-table th {
-    background-color: var(--card-bg);
-    font-weight: 600;
-  }
-
-  .test-table tr:last-child td {
-    border-bottom: none;
-  }
-
-  .test-controls {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 320px;
-  }
-
-  .digits-input {
-    width: 100%;
-    padding: 10px 14px;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    font-size: 1rem;
-    font-family: inherit;
-    letter-spacing: 2px;
-    outline: none;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-  }
-
-  .digits-input:focus {
-    border-color: var(--text-main);
-  }
-
-  .digits-input.correct {
-    border-color: #22c55e;
-    background-color: #f0fdf4;
-    color: #15803d;
-  }
-
-  .digits-input.warning {
-    border-color: #eab308;
-    background-color: #fefce8;
-    color: #a16207;
-  }
-
-  .digits-input.incorrect {
-    border-color: #ef4444;
-    background-color: #fef2f2;
-    color: #b91c1c;
-  }
-
-  .btn-check {
-    background-color: var(--text-main);
-    color: #ffffff;
-    border: none;
-    padding: 10px 20px;
-    border-radius: var(--radius-sm);
-    font-size: 0.95rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: opacity 0.2s ease;
-  }
-
-  .btn-check:hover {
-    opacity: 0.9;
-  }
-
-  /* СТИЛИ ДЛЯ ХРОНОЛОГИЧЕСКОГО ТАЙМЛАЙНА */
-.note-container.tree-mode {
-  max-width: none;
+.full-media-image {
   width: 100%;
-  min-height: 100vh;   /* важно для таймлайна */
-  padding: 0;
-  margin: 0;
+  height: 100%;
+  min-height: 100vh;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
 }
-  .timeline-section {
-    padding: 80px 40px 40px 40px;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
 
-  .timeline-subtitle {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    margin-bottom: 28px;
-  }
+/* ============================================================
+   ЭЛЕМЕНТЫ КОНСПЕКТА
+   ============================================================ */
+.note-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  margin-bottom: 28px;
+  color: var(--text-main);
+}
 
-  .timeline-scroll-container {
-    width: 100%;
-    overflow-x: auto;
-    overflow-y: visible;
-    padding: 50px 0 50px 0;
-    scrollbar-width: thin;
-    cursor: grab;
-    user-select: none;
-  }
+.note-title strong {
+  font-size: 0.5em;
+  font-weight: 600;
+  color: var(--text-faint);
+  letter-spacing: 0;
+  background: var(--card-bg);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 
-  .timeline-scroll-container:active {
-    cursor: grabbing;
-  }
+.note-title--vs { justify-content: flex-start; }
+.note-title--vs .vs-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.note-title--vs strong { margin-left: auto; }
 
-  .timeline-scroll-container::-webkit-scrollbar {
-    height: 8px;
-  }
-  .timeline-scroll-container::-webkit-scrollbar-thumb {
-    background-color: rgba(0, 0, 0, 0.2);
-    border-radius: 4px;
-  }
+.note-image {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  margin-bottom: 32px;
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--transition-slow);
+}
 
-  .timeline-track {
-    display: flex;
-    gap: 6px;
-    position: relative;
-    padding: 20px 0;
-    min-width: max-content;
-    align-items: stretch;
-    overflow: visible;
-  }
+.note-image:hover { transform: scale(1.01); }
 
-  /* КАРТОЧКА КНЯЗЯ */
-  .prince-card {
-    position: relative;
-    z-index: 2;
-    background: #ffffff;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    padding: 12px 10px;
-    min-width: 155px;
-    height: 200px;
-    flex-shrink: 0;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow: visible;
-    transition: z-index 0.2s ease;
-  }
+.note-text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
 
-  .prince-card:hover {
-    z-index: 50;
-  }
+.note-text strong { color: var(--text-main); font-weight: 600; }
 
-  .prince-header {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-  }
+/* ============================================================
+   БОКСЫ И КАРТОЧКИ
+   ============================================================ */
+.rule-box {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 22px 26px;
+  margin-bottom: 28px;
+}
 
-  .prince-avatar {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background-color: var(--card-bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    color: var(--text-main);
-    overflow: hidden;
-  }
+.rule-title {
+  font-weight: 700;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-main);
+}
 
-  .prince-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-  }
+.rule-content {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
 
-  .prince-info {
-    flex: 1;
-    min-width: 0;
-  }
+/* Сетки сравнения */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
 
-  .prince-name {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--text-main);
-    line-height: 1.25;
-    white-space: normal;
-    word-break: break-word;
-    overflow: visible;
-  }
+.comparison-card {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  transition: all var(--transition-base);
+}
 
-  .prince-years {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    font-weight: 600;
-    margin-top: 3px;
-    white-space: nowrap;
-  }
+.comparison-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
 
-  .prince-duration {
-    font-size: 0.72rem;
-    color: #a1a1aa;
-    margin-top: 2px;
-  }
+.comparison-card h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text-main);
+}
 
-  /* ЛИНЕЙКА ИКОНОК СОБЫТИЙ */
-  .events-timeline {
-    position: relative;
-    width: 100%;
-    height: 36px;
-    margin-top: 10px;
-    border-top: 1px dashed var(--border-color);
-    overflow: visible;
-    z-index: 10;
-  }
+.comparison-card p {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
 
-  .event-icon {
-    font-size: 1.05rem;
-    cursor: pointer;
-    position: absolute;
-    top: 6px;
-    transform: translateX(-50%);
-    padding: 3px 5px;
-    border-radius: 6px;
-    background-color: #ffffff;
-    border: 1px solid var(--border-color);
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    z-index: 20;
-  }
+.comparison-card strong { color: #646869; font-weight: 600; }
 
-  .event-icon:hover {
-    border-color: var(--text-main);
-    transform: translateX(-50%) scale(1.25);
-    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
-    z-index: 100;
-  }
+.comparison-card--image {
+  min-height: 220px;
+  background-size: cover !important;
+  background-position: center !important;
+  border: 1px solid var(--border-color);
+}
 
-  /* ВСПЛЫВАЮЩИЕ ПОДСКАЗКИ */
-  .event-icon[data-tooltip] {
-    position: absolute;
-  }
+.comparison-card--image:hover { transform: scale(1.01); }
 
-  .event-icon[data-tooltip]::after {
-    content: attr(data-tooltip);
-    position: absolute;
-    bottom: 135%;
-    left: 50%;
-    transform: translateX(-50%) translateY(4px);
-    background-color: var(--accent-color);
-    color: #ffffff;
-    padding: 8px 12px;
-    border-radius: var(--radius-sm);
-    font-size: 0.8rem;
-    line-height: 1.4;
-    font-weight: 400;
-    white-space: normal;
-    width: max-content;
-    max-width: 220px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    z-index: 200;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-  }
-
-  .event-icon[data-tooltip]:hover::after {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  .event-icon[data-tooltip]::before {
-    content: '';
-    position: absolute;
-    bottom: 115%;
-    left: 50%;
-    transform: translateX(-50%);
-    border-width: 5px;
-    border-style: solid;
-    border-color: var(--accent-color) transparent transparent transparent;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-    z-index: 200;
-  }
-
-  .event-icon[data-tooltip]:hover::before {
-    opacity: 1;
-  }
-
-  /* Адаптивность */
-  @media (max-width: 768px) {
-    .sidebar {
-      transform: translateX(-100%);
-    }
-    .sidebar.open-mobile {
-      transform: translateX(0);
-    }
-    .main-wrapper {
-      margin-left: 0 !important;
-    }
-    .comparison-grid {
-      grid-template-columns: 1fr;
-    }
-    .quick-btn {
-      right: 16px;
-    }
-    .map-btn {
-      top: 20px;
-    }
-    .tree-btn {
-      top: 68px;
-    }
-    .timeline-section {
-      padding: 80px 16px 20px 16px;
-    }
-  }
-
-
-
-/* ТАБЛИЦЫ И ТЕСТЫ */
+/* ============================================================
+   ТАБЛИЦЫ И ТЕСТЫ
+   ============================================================ */
 .test-table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
   margin-bottom: 24px;
-  background-color: #ffffff;
-  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
   overflow: hidden;
+  box-shadow: var(--shadow-xs);
 }
 
 .test-table th,
 .test-table td {
-  padding: 12px 16px;
+  padding: 14px 18px;
   text-align: left;
-  border-bottom: 1px solid var(--border-color);
-  font-size: 0.9rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.92rem;
   line-height: 1.5;
 }
 
 .test-table th {
-  background-color: var(--card-bg);
-  font-weight: 600;
+  background: var(--card-bg);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-main);
 }
 
-.test-table tr:last-child td {
-  border-bottom: none;
-}
+.test-table tr:last-child td { border-bottom: none; }
+.test-table tr:hover td { background: rgba(9, 9, 11, 0.015); }
 
 .test-block {
   margin-bottom: 40px;
-  background-color: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow-xs);
 }
 
 .test-block h3 {
   font-size: 1.1rem;
-  font-weight: 600;
-  margin-bottom: 12px;
+  font-weight: 700;
+  margin-bottom: 14px;
 }
 
 .test-controls {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   max-width: 480px;
 }
 
 .digits-input {
   width: 100%;
-  padding: 12px 14px;
-  border: 1px solid var(--border-color);
+  padding: 12px 16px;
+  border: 2px solid var(--border-color);
   border-radius: var(--radius-sm);
   font-size: 0.95rem;
-  font-family: monospace;
+  font-family: 'JetBrains Mono', 'SF Mono', monospace;
   letter-spacing: 3px;
   outline: none;
-  transition: all 0.2s ease;
+  transition: all var(--transition-fast);
+  background: var(--surface);
+  color: var(--text-main);
 }
 
 .digits-input:focus {
   border-color: var(--text-main);
+  box-shadow: var(--shadow-glow);
 }
 
 .digits-input.correct {
-  border-color: #22c55e;
-  background-color: #f0fdf4;
-  color: #15803d;
+  border-color: var(--color-success);
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.digits-input.warning {
+  border-color: var(--color-warning);
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
 }
 
 .digits-input.incorrect {
-  border-color: #ef4444;
-  background-color: #fef2f2;
-  color: #b91c1c;
+  border-color: var(--color-danger);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
 }
 
 .btn-check {
-  background-color: var(--text-main);
+  background: var(--accent-gradient);
   color: #ffffff;
   border: none;
-  padding: 10px 20px;
+  padding: 12px 24px;
   border-radius: var(--radius-sm);
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-size: 0.92rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.2s ease;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+  letter-spacing: 0.01em;
 }
 
 .btn-check:hover {
-  opacity: 0.9;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
 }
+
+.btn-check:active { transform: translateY(0); }
 
 .answer-feedback {
   font-size: 0.9rem;
-  padding: 10px 14px;
+  padding: 12px 16px;
   border-radius: var(--radius-sm);
   display: none;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
-.answer-feedback.show {
-  display: block;
-}
+.answer-feedback.show { display: block; animation: fadeInUp 0.3s var(--ease-out); }
 
 .answer-feedback.correct-bg {
-  background-color: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  color: #15803d;
+  background: var(--color-success-bg);
+  border: 1px solid var(--color-success-border);
+  color: var(--color-success);
 }
 
 .answer-feedback.incorrect-bg {
-  background-color: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #b91c1c;
+  background: var(--color-danger-bg);
+  border: 1px solid var(--color-danger-border);
+  color: var(--color-danger);
 }
 
-
-
-
-
+/* ============================================================
+   ЦИТАТЫ
+   ============================================================ */
 .quote {
   font-family: 'Merriweather', Georgia, serif;
-  font-size: 19px;
+  font-size: 1.15rem;
   font-style: italic;
-  border-left: 5px solid #888888;
-  padding-left: 15px;
-  margin: 0;
-  line-height: 1.6;
+  padding: 4px 0 4px 20px;
+  margin: 24px 0;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  border-left: 4px solid var(--text-main);
 }
 
-
-
-
-
-h1 {
-margin-top: 95px;
-margin-bottom: 5px;
-}
-h2 {
-margin-top: 75px;
-margin-bottom: 5px;
-}
-
-
-
-
-/* ===== СХЕМА КАТЕГОРИЙ НАСЕЛЕНИЯ ===== */
+/* ============================================================
+   СХЕМА СОЦИАЛЬНАЯ
+   ============================================================ */
 .social-scheme {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -812,132 +674,100 @@ margin-bottom: 5px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background-color: var(--card-bg);
+  background: var(--card-bg);
   border-radius: var(--radius-md);
-  padding: 18px;
+  padding: 20px;
+  border: 1px solid var(--border-color);
 }
 
 .scheme-column--dependent {
-  background-color: #fef2f2;
-  border: 1px dashed #fecaca;
+  background: var(--color-danger-bg);
+  border: 1px solid var(--color-danger-border);
 }
 
 .scheme-title {
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.1em;
   color: var(--text-main);
   margin-bottom: 6px;
 }
 
-.scheme-column--dependent .scheme-title {
-  color: #b91c1c;
-}
+.scheme-column--dependent .scheme-title { color: var(--color-danger); }
 
 .scheme-card {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  background-color: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
-  padding: 12px 14px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  padding: 14px 16px;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-xs);
 }
 
 .scheme-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
 }
 
-.scheme-icon {
-  font-size: 1.3rem;
-  line-height: 1;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
+.scheme-icon { font-size: 1.35rem; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+.scheme-body { flex: 1; min-width: 0; }
+.scheme-name { font-size: 0.92rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
+.scheme-desc { font-size: 0.83rem; line-height: 1.5; color: var(--text-muted); }
 
-.scheme-body {
-  flex: 1;
-  min-width: 0;
-}
-
-.scheme-name {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--text-main);
-  margin-bottom: 4px;
-}
-
-.scheme-desc {
-  font-size: 0.82rem;
-  line-height: 1.45;
-  color: var(--text-muted);
-}
-
-/* Адаптивность */
-@media (max-width: 768px) {
-  .social-scheme {
-    grid-template-columns: 1fr;
-  }
-}
-
-
-
-
-/* ===== ЗАДАНИЯ НА ПРИЧИННО-СЛЕДСТВЕННЫЕ СВЯЗИ ===== */
+/* ============================================================
+   ЗАДАНИЯ
+   ============================================================ */
 .task-block {
-  background-color: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 20px 22px;
+  padding: 22px 24px;
   margin-bottom: 22px;
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-xs);
 }
 
-.task-block:hover {
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
-}
+.task-block:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
 
 .task-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
 .task-number {
   display: inline-block;
-  background-color: var(--text-main);
+  background: var(--accent-gradient);
   color: #ffffff;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
   white-space: nowrap;
+  box-shadow: var(--shadow-sm);
 }
 
-.task-topic {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  font-weight: 500;
-}
+.task-topic { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
 
 .task-text {
   font-size: 1rem;
-  line-height: 1.6;
-  color: #3f3f46;
-  margin-bottom: 16px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
 }
 
-/* Развертывающаяся шторка с ответом */
 .task-answer {
-  border-top: 1px dashed var(--border-color);
-  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 14px;
 }
 
 .task-answer summary {
@@ -945,111 +775,794 @@ margin-bottom: 5px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--text-main);
-  padding: 8px 14px;
+  padding: 10px 18px;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  background-color: var(--card-bg);
+  border-radius: var(--radius-full);
+  background: var(--card-bg);
   user-select: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: all var(--transition-fast);
 }
 
-.task-answer summary::-webkit-details-marker {
-  display: none;
-}
+.task-answer summary::-webkit-details-marker { display: none; }
 
 .task-answer summary::before {
   content: "▶";
-  font-size: 0.7rem;
-  transition: transform 0.25s ease;
+  font-size: 0.65rem;
+  transition: transform var(--transition-base);
+  color: var(--text-muted);
 }
 
-.task-answer[open] summary::before {
-  transform: rotate(90deg);
-}
+.task-answer[open] summary::before { transform: rotate(90deg); }
 
 .task-answer summary:hover {
-  background-color: #e4e4e7;
-  border-color: #d4d4d8;
+  background: #ffffff;
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
 }
 
 .task-answer[open] summary {
-  border-color: var(--text-main);
-  background-color: #ffffff;
+  background: var(--accent-gradient);
+  color: #ffffff;
+  border-color: transparent;
 }
 
+.task-answer[open] summary::before { color: #ffffff; }
+
 .task-answer-body {
-  margin-top: 14px;
-  padding: 16px 18px;
-  background-color: var(--card-bg);
-  border-left: 4px solid var(--text-main);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  animation: answerFade 0.3s ease;
+  margin-top: 16px;
+  padding: 18px 22px;
+  background: var(--card-bg);
+  border-radius: var(--radius-sm);
+  animation: fadeInUp 0.3s var(--ease-out);
 }
 
 .task-answer-body p {
   font-size: 0.95rem;
-  line-height: 1.6;
-  color: #3f3f46;
+  line-height: 1.65;
+  color: var(--text-secondary);
   margin-bottom: 10px;
 }
 
-.task-answer-body p:last-child {
-  margin-bottom: 0;
+.task-answer-body p:last-child { margin-bottom: 0; }
+.task-answer-body strong { color: var(--text-main); font-weight: 600; }
+
+/* ============================================================
+   РОЗОВЫЕ БЛОКИ СОБЫТИЙ
+   ============================================================ */
+.event-pink {
+  background: var(--color-danger-bg);
+  border: 1px solid var(--color-danger-border);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  margin-bottom: 16px;
 }
 
-.task-answer-body strong {
+.event-pink-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-danger);
+  margin-bottom: 10px;
+}
+
+.event-pink-title strong {
+  color: var(--text-faint);
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.event-pink-text {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.event-pink-text + .event-pink-text { margin-top: 10px; }
+
+/* ============================================================
+   СХЕМА ХАНОВ
+   ============================================================ */
+.khan-scheme {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.khan-card {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-xs);
+}
+
+.khan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-strong);
+}
+
+.khan-years {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #a16207;
+  font-variant-numeric: tabular-nums;
+}
+
+.khan-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
   color: var(--text-main);
+  line-height: 1.2;
 }
 
-@keyframes answerFade {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
+.khan-desc {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text-muted);
 }
 
-/* Адаптив */
+.khan-desc strong { color: var(--text-main); font-weight: 600; }
+
+/* ============================================================
+   КНЯЗЬЯ — ЛИНЕЙКА БЛОКОВ
+   ============================================================ */
+.prince-line {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.prince-block {
+  position: relative;
+  z-index: 1;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-xs);
+}
+
+.prince-block:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-strong);
+}
+
+/* Цветовые варианты — мягкий фон без полосок */
+.prince-block-msk {
+  background: #fef6f6;
+  border-color: #f4d4d4;
+}
+.prince-block-msk:hover { border-color: var(--c-msk); }
+
+.prince-block-tvr {
+  background: #f4f8ff;
+  border-color: #d4e0f4;
+}
+.prince-block-tvr:hover { border-color: var(--c-tvr); }
+
+.prince-block-daniel {
+  background: #f6f6f7;
+  border-color: var(--border-color);
+}
+
+.prince-block-years {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+}
+
+.prince-block-name {
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.prince-block-desc {
+  font-size: 0.83rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.prince-block-desc strong { color: var(--text-main); font-weight: 600; }
+
+/* ============================================================
+   СХЕМА ВКЛ
+   ============================================================ */
+.vkl-prince-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.vkl-prince-card {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  gap: 14px;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-xs);
+}
+
+.vkl-prince-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-strong);
+}
+
+.vkl-prince-card--full { grid-column: 1 / -1; }
+
+.vkl-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.vkl-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.vkl-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+
+.vkl-years {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #8b0000;
+  font-variant-numeric: tabular-nums;
+}
+
+.vkl-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.vkl-desc {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.vkl-desc strong { color: var(--text-main); font-weight: 600; }
+
+/* ============================================================
+   КАНВАС РИСОВАНИЯ
+   ============================================================ */
+.draw-btn { top: 68px; }
+
+#mainWrapper { position: relative; }
+
+#drawCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 80;
+}
+
+#drawCanvas.active { pointer-events: auto; }
+
+/* ============================================================
+   ТАЙМЛАЙН
+   ============================================================ */
+.timeline-section {
+  padding: 80px 40px 60px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.timeline-subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 32px;
+  margin-top: 8px;
+}
+
+.timeline-scroll-container {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 60px 0;
+  cursor: grab;
+  user-select: none;
+}
+
+.timeline-scroll-container:active { cursor: grabbing; }
+
+.timeline-track {
+  display: flex;
+  gap: 8px;
+  position: relative;
+  padding: 20px 0;
+  min-width: max-content;
+  align-items: stretch;
+  overflow: visible;
+}
+
+.prince-card {
+  position: relative;
+  z-index: 2;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px 12px;
+  min-width: 165px;
+  height: 210px;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: visible;
+  transition: all var(--transition-base);
+}
+
+.prince-card:hover {
+  z-index: 50;
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+}
+
+.prince-header { display: flex; align-items: flex-start; gap: 10px; }
+
+.prince-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 2px solid var(--border-color);
+}
+
+.prince-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.prince-info { flex: 1; min-width: 0; }
+
+.prince-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.prince-years {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-top: 3px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.prince-duration { font-size: 0.72rem; color: var(--text-faint); margin-top: 3px; }
+
+.events-timeline {
+  position: relative;
+  width: 100%;
+  height: 36px;
+  margin-top: 10px;
+  border-top: 1px solid var(--border-color);
+  overflow: visible;
+  z-index: 10;
+}
+
+.event-icon {
+  font-size: 1.05rem;
+  cursor: pointer;
+  position: absolute;
+  top: 6px;
+  transform: translateX(-50%);
+  padding: 4px 6px;
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-base);
+  z-index: 20;
+  box-shadow: var(--shadow-xs);
+}
+
+.event-icon:hover {
+  border-color: var(--text-main);
+  transform: translateX(-50%) scale(1.25);
+  box-shadow: var(--shadow-md);
+  z-index: 100;
+}
+
+.event-icon[data-tooltip] { position: absolute; }
+
+.event-icon[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 140%;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: var(--accent-color);
+  color: #ffffff;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  font-weight: 400;
+  white-space: normal;
+  width: max-content;
+  max-width: 240px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all var(--transition-base);
+  z-index: 200;
+  box-shadow: var(--shadow-lg);
+}
+
+.event-icon[data-tooltip]:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.event-icon[data-tooltip]::before {
+  content: '';
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 5px;
+  border-style: solid;
+  border-color: var(--accent-color) transparent transparent transparent;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-base);
+  z-index: 200;
+}
+
+.event-icon[data-tooltip]:hover::before { opacity: 1; }
+
+/* ============================================================
+   СХЕМА РОДОСЛОВНОЙ (ФЕОДАЛЬНАЯ ВОЙНА)
+   ============================================================ */
+.tree-scheme {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 16px auto 32px;
+  height: 280px;
+}
+
+.tree-scheme svg.tree-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.tree-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.tree-node--root  { background: #ffffff; border: 2px solid var(--text-main); }
+.tree-node--v1    { background: #ffffff; }
+.tree-node--v2    { background: var(--c-v2);    color: #ffffff; border-color: #27272a; }
+.tree-node--yuri  { background: var(--c-yuri);  color: #ffffff; border-color: var(--c-yuri); }
+.tree-node--kosoy { background: var(--c-kosoy); color: #ffffff; border-color: var(--c-kosoy); }
+.tree-node--shem  { background: var(--c-shem);  color: #ffffff; border-color: var(--c-shem); }
+
+.pos-root  { left: 40%; top: 12%; }
+.pos-v1    { left: 15%; top: 50%; }
+.pos-yuri  { left: 65%; top: 50%; }
+.pos-v2    { left: 15%; top: 88%; }
+.pos-kosoy { left: 48%; top: 88%; }
+.pos-shem  { left: 82%; top: 88%; }
+
+/* Хайлайтеры имён */
+.hl-v2, .hl-yuri, .hl-kosoy, .hl-shem {
+  padding: 3px 10px;
+  border-radius: var(--radius-xs);
+  color: #ffffff;
+  font-weight: 700;
+}
+.hl-v2    { background: var(--c-v2); }
+.hl-yuri  { background: var(--c-yuri); }
+.hl-kosoy { background: var(--c-kosoy); }
+.hl-shem  { background: var(--c-shem); }
+
+/* ============================================================
+   МИНИ-ТАЙМЛАЙН
+   ============================================================ */
+.mini-timeline { margin: 20px 0 36px; padding: 8px 4px 0; }
+
+.mini-track {
+  position: relative;
+  height: 44px;
+  border-bottom: 2px solid var(--border-strong);
+  margin-bottom: 24px;
+}
+
+.mini-segment {
+  position: absolute;
+  bottom: 0;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  border-radius: 4px 4px 0 0;
+  letter-spacing: 0.02em;
+}
+
+.seg-yuri  { background: var(--c-yuri); }
+.seg-kosoy { background: var(--c-kosoy); }
+.seg-shem  { background: var(--c-shem); }
+
+.mini-event {
+  position: absolute;
+  top: 14px;
+  transform: translate(-50%, -50%);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 6;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+}
+
+.mini-event::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 200%;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: var(--accent-color);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  white-space: normal;
+  width: max-content;
+  max-width: 240px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all var(--transition-base);
+  z-index: 200;
+  box-shadow: var(--shadow-lg);
+}
+
+.mini-event:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.mini-years {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ============================================================
+   АДАПТИВ
+   ============================================================ */
+@media (max-width: 1024px) {
+  .note-container { padding: 70px 24px 60px; }
+  h1 { font-size: 2rem; }
+  .note-title { font-size: 1.85rem; }
+}
+
 @media (max-width: 768px) {
-  .task-block {
-    padding: 16px;
+  :root { --sidebar-width: 280px; }
+
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open-mobile { transform: translateX(0); }
+  .main-wrapper { margin-left: 0 !important; }
+
+  .comparison-grid,
+  .social-scheme,
+  .vkl-prince-grid { grid-template-columns: 1fr; }
+
+  .prince-line { grid-template-columns: 1fr; }
+
+  .vkl-prince-card--full { grid-column: auto; }
+
+  .quick-btn { right: 16px; }
+  .map-btn  { top: 20px; }
+  .tree-btn { top: 68px; }
+  .draw-btn { top: 68px; }
+
+  .timeline-section { padding: 80px 16px 20px; }
+  .note-container { padding: 70px 16px 60px; }
+
+  h1 { font-size: 1.7rem; }
+  .note-title { font-size: 1.55rem; }
+  .note-title strong { font-size: 0.55em; padding: 4px 10px; }
+  .note-image { height: 240px; border-radius: var(--radius-md); }
+
+  .tree-scheme { height: 340px; max-width: 100%; }
+  .tree-node {
+    font-size: 0.75rem;
+    padding: 8px 12px;
+    white-space: normal;
+    max-width: 110px;
   }
-  .task-text {
-    font-size: 0.95rem;
-  }
-  .task-answer summary {
-    width: 100%;
-    justify-content: flex-start;
-  }
+  .pos-root  { left: 45%; }
+  .pos-v1    { left: 22%; }
+  .pos-yuri  { left: 78%; }
+  .pos-v2    { left: 22%; }
+  .pos-kosoy { left: 55%; }
+  .pos-shem  { left: 90%; }
+
+  .mini-segment { font-size: 0.58rem; height: 24px; }
+  .mini-event { font-size: 0.85rem; top: 13px; }
+
+  .full-media-wrapper { padding: 20px; }
+  .full-media-image { min-height: 60vh; border-radius: var(--radius-md); }
+
+  .khan-scheme { grid-template-columns: 1fr; }
+  .task-block { padding: 18px; }
+  .task-text { font-size: 0.95rem; }
+  .task-answer summary { width: 100%; justify-content: flex-start; }
+}
+
+@media (max-width: 480px) {
+  .note-title { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .note-title strong { margin-left: 0; }
+  .note-title--vs strong { margin-left: 0; }
 }
 
 
 
 
 
-/* Позиционирование кнопки с карандашом */
-  .draw-btn {
-    top: 68px;
-  }
+/* ============================================================
+   ТРЁХЧАСТНАЯ СОЦИАЛЬНАЯ СХЕМА
+   ============================================================ */
+.social-scheme--three {
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+}
 
-  /* Позиционирование холста в контейнере main-wrapper */
-  #mainWrapper {
-    position: relative; /* Обязательно для абсолютного позиционирования холста внутри */
-  }
+.scheme-hint {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
 
-  #drawCanvas {
-    position: absolute;
-    top: 0;
-    left: 0;
-    pointer-events: none; /* Когда режим отключен, мышь проходит сквозь холст */
-    z-index: 80;
-  }
+.scheme-column--land {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+}
 
-  /* Когда режим рисования активен */
-  #drawCanvas.active {
-    pointer-events: auto; /* Включаем клики и рисование */
-  }
+.scheme-column--land .scheme-title { color: #b45309; }
+
+/* ============================================================
+   КАРТОЧКИ ТЕРМИНОВ
+   ============================================================ */
+.term-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.term-card {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow-xs);
+  transition: all var(--transition-base);
+}
+
+.term-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.term-card--land { background: #fffbeb; border-color: #fde68a; }
+.term-card--land:hover { border-color: #f59e0b; }
+
+.term-card--dep { background: var(--color-danger-bg); border-color: var(--color-danger-border); }
+.term-card--dep:hover { border-color: var(--color-danger); }
+
+.term-card__icon { font-size: 1.4rem; line-height: 1; }
+
+.term-card__name {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.term-card__desc {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.term-card__desc strong { color: var(--text-main); font-weight: 600; }
+
+@media (max-width: 1024px) {
+  .social-scheme--three { grid-template-columns: 1fr 1fr; }
+  .scheme-column--dep:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 768px) {
+  .social-scheme--three { grid-template-columns: 1fr; }
+  .term-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -1293,7 +1806,7 @@ margin-bottom: 5px;
 
 <!-- КОНСПЕКТ: ОЛЕГ ВЕЩИЙ -->
 <article class="note-container" id="note-oleg">
-  <h1 class="note-title">Правление Олега Вещего (879–912 гг.)</h1>
+  <h1 class="note-title">Правление Олега Вещего <strong>879–912</strong></h1>
 
   <img class="note-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShPl8slB6R-ZcYchmIiO-X6AH-rt3nFwlGFZiq2r2QtwzAEswpmzyqzrA&s=10" alt="Олег Вещий">
 
@@ -1367,7 +1880,7 @@ margin-bottom: 5px;
 
 <!-- КОНСПЕКТ: ИГОРЬ СТАРЫЙ -->
 <article class="note-container" id="note-igor">
-  <h1 class="note-title">Правление Игоря Старого (912–945 гг.)</h1>
+  <h1 class="note-title">Правление Игоря Старого <strong>912–945</strong></h1>
 
   <img class="note-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLZvJFVj2CS3R6UDcrvghabV3FgFQA6S4yVcWrCFeobw&s=10" alt="Князь Игорь">
 
@@ -1427,7 +1940,7 @@ margin-bottom: 5px;
 
 <!-- КОНСПЕКТ: КНЯГИНЯ ОЛЬГА -->
 <article class="note-container" id="note-olga">
-  <h1 class="note-title">Правление княгини Ольги (945–960 гг.)</h1>
+  <h1 class="note-title">Правление княгини Ольги <strong>945–960</strong></h1>
 
   <img class="note-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0ZBa3E2lmULJht1wvynGydKW_zLolf4TNHej4m3GyWg&s=10" alt="Княгиня Ольга">
 
@@ -1468,7 +1981,7 @@ margin-bottom: 5px;
       Вернувшись в Киев, Ольга пыталась склонить к христианству сына <strong>Святослава</strong>, но он остался язычником, опасаясь осуждения дружины.
       </p>
 </div>
-    <div class="comparison-card" style="background-size: cover; background-image: url('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/%D0%A1%D0%B2%D1%8F%D1%82%D0%B0%D1%8F_%D0%B2%D0%B5%D0%BB%D0%B8%D0%BA%D0%B0%D1%8F_%D0%BA%D0%BD%D1%8F%D0%B3%D0%B8%D0%BD%D1%8F_%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0.jpg/250px-%D0%A1%D0%B2%D1%8F%D1%82%D0%B0%D1%8F_%D0%B2%D0%B5%D0%BB%D0%B8%D0%BA%D0%B0%D1%8F_%D0%BA%D0%BD%D1%8F%D0%B3%D0%B8%D0%BD%D1%8F_%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0.jpg?utm_source=ru.wikipedia.org&utm_campaign=parser&utm_content=thumbnail')">
+    <div class="comparison-card comparison-card--image" style="background-size: cover; background-image: url('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/%D0%A1%D0%B2%D1%8F%D1%82%D0%B0%D1%8F_%D0%B2%D0%B5%D0%BB%D0%B8%D0%BA%D0%B0%D1%8F_%D0%BA%D0%BD%D1%8F%D0%B3%D0%B8%D0%BD%D1%8F_%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0.jpg/250px-%D0%A1%D0%B2%D1%8F%D1%82%D0%B0%D1%8F_%D0%B2%D0%B5%D0%BB%D0%B8%D0%BA%D0%B0%D1%8F_%D0%BA%D0%BD%D1%8F%D0%B3%D0%B8%D0%BD%D1%8F_%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0.jpg?utm_source=ru.wikipedia.org&utm_campaign=parser&utm_content=thumbnail')">
     </div>
   </div>
 
@@ -1482,7 +1995,7 @@ margin-bottom: 5px;
 
 <!-- КОНСПЕКТ: СВЯТОСЛАВ ИГОРЕВИЧ. ВНЕШНЯЯ ПОЛИТИКА -->
 <article class="note-container" id="note-sviat">
-  <h1 class="note-title">Князь Святослав Игоревич. Внешняя политика (960–972 гг.)</h1>
+  <h1 class="note-title">Князь Святослав Игоревич. Внешняя политика <strong>960–972</strong></h1>
 
   <p class="note-text">
     <mark class="wb">Святослав Игоревич</mark> — сын князя Игоря и княгини Ольги, полководец, большую часть правления провёл в военных походах. Его внешняя политика была направлена на укрепление торговых путей и устранение внешних угроз (Хазария, Волжская Булгария, Византия, печенеги).
@@ -1559,9 +2072,9 @@ margin-bottom: 5px;
     <!-- КОНСПЕКТ 1 -->
     <article class="note-container" id="note-1">
       <h1 class="note-title">Междоусобица Святославичей</h1>
-<img class="note-image" src="https://i.postimg.cc/vZYVmZML/vir.png" alt="Владимир и Рогнеда">
+<img class="note-image" src="https://avatars.mds.yandex.net/i?id=67c6b22fd837e364609d746c49c8033d09623770-5264636-images-thumbs&n=13" alt="Владимир и Рогнеда">
       <p class="note-text">
-        В 972 г. Святослав погиб на днепровских порогах в бою с печенегами. Ещё при жизни он установил наместниками своих сыновей. Киевский престол достался Ярополку.<br> <mark class='wb'>977-980 гг.</mark> междоусобная война Святославичей.
+        В 972 г. Святослав погиб на днепровских порогах в бою с печенегами. Ещё при жизни он установил наместниками своих сыновей. Киевский престол достался Ярополку.<br> <mark class='wb'>977-978 гг.</mark> междоусобная война Святославичей.
       </p>
 
       <div class="rule-box">
@@ -1600,7 +2113,7 @@ margin-bottom: 5px;
 
 <!-- КОНСПЕКТ: ВНУТРЕННЯЯ ПОЛИТИКА ВЛАДИМИРА -->
 <article class="note-container" id="note-v3">
-  <h1 class="note-title">Внутренняя политика Владимира Святославича (980–1015)</h1>
+  <h1 class="note-title">Внутренняя политика Владимира Святославича <strong>978–1015</strong></h1>
 
   <img class="note-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1URNaB8865GesI1VqYA2SuDF-QWf9zUELT3Sc-3TwgReAv7p3H176hkDo&s=10" alt="Владимир Святославич">
 
@@ -1632,7 +2145,7 @@ margin-bottom: 5px;
   <div class="rule-box">
     <div class="rule-title">Языческая реформа 980 г. не удалась</div>
     <div class="rule-content">
-      Владимир создал пантеон из пяти богов во главе с Перуном, но каждое племя продолжало молиться своим богам. Единобожие требовалось для консолидации всего населения и стирания межплеменных различий.
+      Владимир создал пантеон из пяти богов во главе с Перуном, но каждое племя продолжало молиться своим богам. Реформа многобожия провалилась. Для консолидации всего населения и стирания межплеменных различий требовалось единобожие.
     </div>
   </div>
 
@@ -1715,7 +2228,7 @@ margin-bottom: 5px;
 
 <!-- КОНСПЕКТ: ВНЕШНЯЯ ПОЛИТИКА ВЛАДИМИРА -->
 <article class="note-container" id="note-v2">
-  <h1 class="note-title">Внешняя политика Владимира Святославича (980–1015)</h1>
+  <h1 class="note-title">Внешняя политика Владимира Святославича <strong>978–1015</strong></h1>
 
   <p class="note-text">
     Владимир Святославич воевал на западе и востоке, строил оборонительные рубежи на юге и использовал династические браки и договоры для укрепления международного положения Руси.
@@ -1821,7 +2334,7 @@ margin-bottom: 5px;
 
 <!-- КОНСПЕКТ: ВНЕШНЯЯ ПОЛИТИКА ЯРОСЛАВА МУДРОГО -->
 <article class="note-container" id="note-yar2">
-  <h1 class="note-title">Внешняя политика Ярослава Мудрого (1019–1054)</h1>
+  <h1 class="note-title">Внешняя политика Ярослава Мудрого <strong>1016–1054</strong></h1>
 
   <p class="note-text">
     Ярослав Мудрый вернул западные земли, окончательно разбил печенегов и использовал династические браки для укрепления международного положения Руси.
@@ -1888,7 +2401,7 @@ margin-bottom: 5px;
 
 <!-- КОНСПЕКТ: ВНУТРЕННЯЯ ПОЛИТИКА ЯРОСЛАВА МУДРОГО -->
 <article class="note-container" id="note-yar3">
-  <h1 class="note-title">Внутренняя политика Ярослава Мудрого (1019–1054)</h1>
+  <h1 class="note-title">Внутренняя политика Ярослава Мудрого <strong>1016–1054</strong></h1>
 
   <img class="note-image" src="https://clib.yar.ru/wp-content/uploads/2015/12/0_72a69_818251bc_XL.jpg" alt="Ярослав Мудрый">
 
@@ -1965,123 +2478,168 @@ margin-bottom: 5px;
 
 
 
-<!-- КОНСПЕКТ: КАТЕГОРИИ НАСЕЛЕНИЯ ДРЕВНЕЙ РУСИ -->
+<!-- КОНСПЕКТ: СОЦИАЛЬНАЯ СТРУКТУРА ДРЕВНЕЙ РУСИ -->
 <article class="note-container" id="note-yar4">
-  <h1 class="note-title">Категории населения Древней Руси</h1>
+  <h1 class="note-title">Социальная структура Древней Руси</h1>
 
   <p class="note-text">
-    «Русская Правда» — главный источник сведений о социальном устройстве Древней Руси. Она делила всё население на свободных и зависимых людей. Положение человека определялось не только богатством, но и его отношением к князю и общине.
+    Основной источник сведений об устройстве древнерусского общества — <strong>«Русская Правда»</strong>.
   </p>
 
-  <!-- СХЕМА: СВОБОДНЫЕ И ЗАВИСИМЫЕ -->
-  <div class="social-scheme">
-    <div class="scheme-column">
-      <div class="scheme-title">🕊️ Свободное население</div>
+  <h2 class="note-title" style="font-size: 1.5rem; margin-top: 40px; margin-bottom: 20px;">Типы зависимости</h2>
 
+  <div class="social-scheme social-scheme--three">
+    <div class="scheme-column">
+      <div class="scheme-title">🕊️ Свободные</div>
+      <p class="scheme-hint">Лично свободны, имеют права в общине и на суде.</p>
       <div class="scheme-card">
         <div class="scheme-icon">👑</div>
         <div class="scheme-body">
-          <div class="scheme-name">Князья</div>
-          <div class="scheme-desc">Верховные правители. Рюриковичи, власть передавалась по лествичному праву.</div>
+          <div class="scheme-name">Князья, дружина, бояре</div>
         </div>
       </div>
-
       <div class="scheme-card">
-        <div class="scheme-icon">⚔️</div>
-        <div class="scheme-body">
-          <div class="scheme-name">Дружина</div>
-          <div class="scheme-desc">Старшая — <strong>бояре</strong> (советники, воеводы), младшая — <strong>гридни, отроки</strong> (воины, слуги князя).</div>
-        </div>
-      </div>
-
-      <div class="scheme-card">
-        <div class="scheme-icon">⛪</div>
+        <div class="scheme-icon">☦️</div>
         <div class="scheme-body">
           <div class="scheme-name">Духовенство</div>
-          <div class="scheme-desc">Митрополит, епископы, священники, монахи. Освобождены от дани и суда князя (кроме особых дел).</div>
         </div>
       </div>
-
-      <div class="scheme-card">
-        <div class="scheme-icon">🧑‍🌾</div>
-        <div class="scheme-body">
-          <div class="scheme-name">Люди (смерды)</div>
-          <div class="scheme-desc">Поземельно зависимые земледельцы, платили дань и несли повинности. Основная масса населения.</div>
-        </div>
-      </div>
-
       <div class="scheme-card">
         <div class="scheme-icon">🏘️</div>
         <div class="scheme-body">
-          <div class="scheme-name">Городские жители</div>
-          <div class="scheme-desc">Купцы, ремесленники, посадские люди. Объединялись в общины, имели вече.</div>
+          <div class="scheme-name">Купцы, ремесленники</div>
         </div>
       </div>
     </div>
 
-    <div class="scheme-column scheme-column--dependent">
-      <div class="scheme-title">⛓️ Зависимое население</div>
+    <div class="scheme-column scheme-column--land">
+      <div class="scheme-title">🌾 Зависимые от князя по тяглу</div>
+      <p class="scheme-hint">Лично не рабы, но платят князю дань и несут повинности.</p>
+      <div class="scheme-card">
+        <div class="scheme-icon">🧑‍🌾</div>
+        <div class="scheme-body">
+          <div class="scheme-name">Смерды</div>
+        </div>
+      </div>
+    </div>
 
+    <div class="scheme-column scheme-column--dep">
+      <div class="scheme-title">⛓️ Лично зависимые</div>
+      <p class="scheme-hint">Зависимы от господина через долг, договор или полное холопство.</p>
       <div class="scheme-card scheme-card--dep">
         <div class="scheme-icon">🪙</div>
         <div class="scheme-body">
           <div class="scheme-name">Закупы</div>
-          <div class="scheme-desc"><strong>Купа</strong> — долг. Человек, взявший ссуду и обязанный её отработать. Имел право уйти, вернув долг; за побег превращался в холопа.</div>
         </div>
       </div>
-
       <div class="scheme-card scheme-card--dep">
         <div class="scheme-icon">📜</div>
         <div class="scheme-body">
           <div class="scheme-name">Рядовичи</div>
-          <div class="scheme-desc"><strong>Ряд</strong> — договор. Человек, заключивший договор о службе и работе у господина на определённых условиях.</div>
         </div>
       </div>
-
       <div class="scheme-card scheme-card--dep">
         <div class="scheme-icon">🔗</div>
         <div class="scheme-body">
           <div class="scheme-name">Холопы (челядь)</div>
-          <div class="scheme-desc">Полностью бесправные. Источники холопства: плен, продажа, брак с холопом, самопродажа за долги, побег закупа. Убийство холопа — не вира, а штраф как за порчу имущества.</div>
-        </div>
-      </div>
-
-      <div class="scheme-card scheme-card--dep">
-        <div class="scheme-icon">🌾</div>
-        <div class="scheme-body">
-          <div class="scheme-name">Прочие зависимые</div>
-          <div class="scheme-desc">Огнищане (управляющие), тиуны (управители), ключники, обельные холопы — низшие категории.</div>
         </div>
       </div>
     </div>
   </div>
 
-<div class="rule-box">
-<div class="rule-title">Княжеский двор</div>
-    <div class="rule-content">
-      <strong>Тиун</strong> — княжеский или боярский управляющий, слуга, ведавший хозяйством и исполнявший судебные или административные поручения.<br>
-<strong>Огнищанин</strong> — высший слой княжеских слуг, управитель княжеского хозяйства (вотчины) и защитник его имущества.<br>
-<strong>Обельные холопы</strong> — полностью бесправные зависимые люди, находившиеся в абсолютной («вечной») собственности господина без возможности освобождения за долги.
-    </div>
-<div class="rule-title">Церковь</div>
-    <div class="rule-content">
-      <strong>Митрополит</strong> — высший духовный чин на Руси, глава всей древнерусской церкви, назначавшийся Константинопольским патриархом.<br>
-<strong>Епископ</strong> — высшее духовное лицо, возглавлявшее церковный округ (епархию) и подчинявшееся митрополиту.<br>
-<strong>Инок</strong> — православный монах, человек, принявший постриг и давший обеты отречения от мирской жизни.
-    </div>
-<div class="rule-title">Дружина</div>
-    <div class="rule-content">
-      <strong>Бояре</strong> — высшее сословие знати на Руси, состоявшее из крупных землевладельцев (вотчинников), старших княжеских дружинников и главных советников князя, которые участвовали в управлении государством.<br>
-<strong>Гридни</strong> — воины дружины князя, его личная гвардия и советники, жившие в специальных помещениях (гридницах).<br>
-<strong>Отроки</strong> — младшие дружинники, выполнявшие обязанности телохранителей, вестовых, а также младших слуг при княжеском дворе.
-    </div>
-  </div>
+ 
 
-  <p class="note-text">
-    Социальная структура Древней Руси была сложной и подвижной. Появление зависимых категорий (закупов, рядовичей, холопов) стало следствием развития землевладения, ростовщичества и усиления знати. «Русская Правда» закрепила это неравенство законодательно.
-  </p>
+  <h2 class="note-title" style="font-size: 1.5rem; margin-top: 40px; margin-bottom: 20px;">Карточки терминов</h2>
+
+  <div class="term-grid">
+
+    <div class="term-card">
+      <div class="term-card__icon">👑</div>
+      <div class="term-card__name">Князья</div>
+      <div class="term-card__desc">Верховные правители Руси из династии Рюриковичей. Власть передавалась по <strong>лествичному обычаю</strong> — от старшего брата к младшему, а не от отца к сыну. Князь судил, собирал дань и возглавлял войско.</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-card__icon">⚔️</div>
+      <div class="term-card__name">Дружина</div>
+      <div class="term-card__desc">Постоянное войско и советники князя. Делилась на <strong>старшую</strong> (бояре) и <strong>младшую</strong> (гридни, отроки). Дружинники жили за счёт князя и получали долю дани и добычи.</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-card__icon">🛡️</div>
+      <div class="term-card__name">Бояре</div>
+      <div class="term-card__desc">Высший слой знати: крупные землевладельцы-вотчинники и старшие дружинники. Входили в княжескую думу и участвовали в управлении государством.</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-card__icon">🪖</div>
+      <div class="term-card__name">Гридни</div>
+      <div class="term-card__desc">Младшие дружинники, личная охрана и советники князя. Жили при дворе в специальном помещении — гриднице.</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-card__icon">🧑‍✈️</div>
+      <div class="term-card__name">Отроки</div>
+      <div class="term-card__desc">Самые младшие дружинники и слуги князя. Выполняли поручения: охрана, вестовые, мелкие дела при дворе.</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-card__icon">📖</div>
+      <div class="term-card__name">Митрополит</div>
+      <div class="term-card__desc">Высший духовный чин на Руси, глава древнерусской церкви. Назначался Константинопольским патриархом. Первым русским митрополитом в 1051 г. стал Иларион, поставленный Ярославом Мудрым.</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-card__icon">✝️</div>
+      <div class="term-card__name">Епископ</div>
+      <div class="term-card__desc">Высшее духовное лицо, возглавлявшее церковный округ — <strong>епархию</strong>. Подчинялся митрополиту, управлял церковными делами области через подчинённый клир.</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-card__icon">🕯️</div>
+      <div class="term-card__name">Инок</div>
+      <div class="term-card__desc">Православный монах, принявший постриг (малую схиму). Давал обеты отречения от мирской жизни и жил в монастыре. Крупнейший центр — Киево-Печерский монастырь.</div>
+    </div>
+
+    <div class="term-card term-card--land">
+      <div class="term-card__icon">🧑‍🌾</div>
+      <div class="term-card__name">Смерды</div>
+      <div class="term-card__desc">Категория княжеских тяглых людей, лично не рабов, но обязанных князю данью и повинностями. По «Правде Ярославичей» за убийство смерда — 5 гривен, тогда как за свободного «мужа» — 40.</div>
+    </div>
+
+
+    <div class="term-card term-card--dep">
+      <div class="term-card__icon">🪙</div>
+      <div class="term-card__name">Закупы</div>
+      <div class="term-card__desc">Категория лично зависимого населения, взявшая у господина <strong>купу</strong> (долг) и обязанную её отработать. За убийство закупа назначалась вира в 40 гривен как за свободного, но за побег он превращался в холопа.</div>
+    </div>
+
+    <div class="term-card term-card--dep">
+      <div class="term-card__icon">📜</div>
+      <div class="term-card__name">Рядовичи</div>
+      <div class="term-card__desc">Категория лично зависимого населения, заключившая с господином <strong>ряд</strong> (договор) о службе и работе на определённых условиях. За убийство рядовича — 5 гривен, как за смерда.</div>
+    </div>
+
+    <div class="term-card term-card--dep">
+      <div class="term-card__icon">🔗</div>
+      <div class="term-card__name">Холопы (челядь)</div>
+      <div class="term-card__desc">Категория лично зависимого населения, находящаяся в полной собственности господина. Источники холопства: плен, продажа, брак с холопом, самопродажа за долги, побег закупа. За убийство холопа — не вира, а урок (возмещение) и продажа господину.</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-card__icon">🗝️</div>
+      <div class="term-card__name">Тиун</div>
+      <div class="term-card__desc">Княжеский или боярский управляющий, ведавший хозяйством и исполнявший судебные поручения. Лично свободен, но находится в услужении. За убийство тиуна — вира 80 гривен.</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-card__icon">🔥</div>
+      <div class="term-card__name">Огнищанин</div>
+      <div class="term-card__desc">Высший слой княжеских слуг, управитель княжеского хозяйства (вотчины). Лично свободен, но в услужении. За убийство огнищанина — двойная вира 80 гривен.</div>
+    </div>
+
+  </div>
 </article>
-
 
 
 
@@ -2089,7 +2647,7 @@ margin-bottom: 5px;
 
 <!-- КОНСПЕКТ: ТРИУМВИРАТ ЯРОСЛАВИЧЕЙ -->
 <article class="note-container" id="note-yach1">
-  <h1 class="note-title">Триумвират Ярославичей (1054–1078)</h1>
+  <h1 class="note-title">Триумвират Ярославичей <strong>1054–1078</strong></h1>
 
   <p class="note-text">
     После смерти <mark class="wb">Ярослава Мудрого (1054 г.)</mark> единое Древнерусское государство перешло под власть трёх его старших сыновей. Ярослав завещал им править совместно, «не преступая в братний предел», и слушаться старшего брата как отца. Однако уже с 1060-х годов между братьями начались конфликты, а после 1073 г. триумвират фактически распался.
@@ -2346,7 +2904,7 @@ margin-bottom: 5px;
     </div>
   </div>
 
-  <h2 class="note-title" style="font-size: 1.5rem; margin-top: 40px; margin-bottom: 20px;">⚔️ Битва на Альте (1068 г.)</h2>
+  <h2 class="note-title" style="font-size: 1.5rem; margin-top: 40px; margin-bottom: 20px;">⚔️ Битва на Альте <strong>1068 г.</strong></h2>
 
   <div class="comparison-grid">
     <div class="comparison-card">
@@ -2431,7 +2989,7 @@ margin-bottom: 5px;
 
 <!-- КОНСПЕКТ: ВЛАДИМИР МОНОМАХ -->
 <article class="note-container" id="note-yach3">
-  <h1 class="note-title">Владимир Мономах (1113–1125)</h1>
+  <h1 class="note-title">Владимир Мономах <strong>1113–1125</strong></h1>
 
   <p class="note-text">
     <mark class="wb">Владимир Всеволодович Мономах</mark> — сын князя Всеволода Ярославича и Марии, дочери византийского императора Константина IX Мономаха. Прозвище «Мономах» унаследовано от матери. Родился в <strong>1053 году</strong>.
@@ -3674,7 +4232,7 @@ margin-bottom: 5px;
 
   <!-- СКРИПТЫ -->
   <script>
-const sidebar = document.getElementById('sidebar');
+    const sidebar = document.getElementById('sidebar');
     const mainWrapper = document.getElementById('mainWrapper');
     const toggleBtn = document.getElementById('toggleBtn');
     const mapBtn = document.getElementById('mapBtn');
@@ -3698,14 +4256,21 @@ const sidebar = document.getElementById('sidebar');
     }
   });
 
-  // Сбрасываем прокрутку контейнера к началу страницы
+  // Мгновенный сброс прокрутки (без smooth-анимации)
+  mainWrapper.style.scrollBehavior = 'auto';
   mainWrapper.scrollTop = 0;
   mainWrapper.scrollLeft = 0;
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+
+  // Возвращаем smooth после сброса
+  requestAnimationFrame(() => {
+    mainWrapper.style.scrollBehavior = '';
+  });
 
   if (mapBtn) mapBtn.classList.toggle('active', targetId === 'note-map');
-}
-
-    toggleBtn.addEventListener('click', () => {
+}    toggleBtn.addEventListener('click', () => {
       if (window.innerWidth <= 768) {
         sidebar.classList.toggle('open-mobile');
       } else {
